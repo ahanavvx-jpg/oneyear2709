@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown Lock</title>
+  <style>
+    body {
+      font-family: 'Times New Roman', Times, serif, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #800020, #982B1C);
+      color: #F2E8C6;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    #countdown {
+      font-size: 7rem;
+      margin-bottom: 20px;
+    }
+
+    .locked-links a {
+      display: block;
+      margin: 10px;
+      padding: 10px 20px;
+      background: #F2E8C6;
+      color: #800020;
+      text-decoration: none;
+      border-radius: 8px;
+      pointer-events: none; /* disable clicking */
+      opacity: 0.5; /* faded look */
+      transition: all 0.3s ease;
+    }
+
+    .locked-links a.unlocked {
+      pointer-events: auto; /* enable clicking */
+      opacity: 1;
+      background: #F2E8C6;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="countdown">Countdown...<br/></div>
+
+  <div class="locked-links">
+    <a href="page11.html" target="_blank">IT BEGINS NOWWWW</a>
+   
+  </div>
+
+  <script>
+    // Set target time: tomorrow 10 PM
+    const now = new Date();
+    const target = new Date();
+    target.setDate(now.getDate() + 1); // tomorrow
+    target.setHours(22, 0, 0, 0); // 10:00:00 PM
+
+    const countdownEl = document.getElementById("countdown");
+    const links = document.querySelectorAll(".locked-links a");
+
+    const timer = setInterval(() => {
+      const currentTime = new Date();
+      const diff = target - currentTime;
+
+      if (diff <= 0) {
+        clearInterval(timer);
+        countdownEl.textContent = "Unlocked! 🎉";
+
+        // Unlock links
+        links.forEach(link => link.classList.add("unlocked"));
+        return;
+      }
+
+      // Convert difference into h:m:s
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      countdownEl.textContent = 
+        `Countdown: ${hours}h ${minutes}m ${seconds}s`;
+    }, 1000);
+  </script>
+
+</body>
+</html>
